@@ -1,0 +1,28 @@
+! SW2 - SW-2 (Cisco 2960) - credenciales omitidas
+hostname SW-2
+enable secret 5 <HASH-OMITIDO>
+username admin secret 5 <HASH-OMITIDO>
+ip ssh version 2
+ip domain-name cisco.lab
+no ip domain-lookup
+!
+interface range FastEthernet0/1 - 3
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+! Fa0/4 a Fa0/24: sin configurar
+interface GigabitEthernet0/1
+ switchport trunk allowed vlan 10,20,30,40,50
+ switchport mode trunk
+interface Vlan1
+ no ip address
+ shutdown
+banner motd ^CSOLO PERSONAL AUTORIZADO^C
+line con 0
+ password <OMITIDA>
+ login
+line vty 0 15
+ login local
+ transport input ssh
+end
